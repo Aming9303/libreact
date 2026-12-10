@@ -1,0 +1,17 @@
+name: Iframe validation
+on:
+  push:
+    branches: [ci/iframe-27]
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 16
+      - run: corepack prepare yarn@1.22.22 --activate
+      - run: yarn install --frozen-lockfile --ignore-scripts
+      - run: yarn build && yarn build:modules
+      - run: yarn test:server
+      - run: yarn test:client --runInBand
