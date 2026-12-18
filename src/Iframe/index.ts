@@ -34,6 +34,10 @@ export class Iframe extends React.Component<IIframeProps, IIframeState> {
   };
 
   onLoad = (event: React.SyntheticEvent<HTMLIFrameElement>) => {
+    // React propagates load events from portal children through the host.
+    if (event.target !== event.currentTarget) {
+      return;
+    }
     this.updateBody();
     if (this.props.onLoad) {
       this.props.onLoad(event);

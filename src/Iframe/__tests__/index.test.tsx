@@ -56,6 +56,18 @@ describe('<Iframe>', () => {
     expect(frame().contentDocument.body.textContent).toBe('Loaded');
   });
 
+  it('does not report a child image load as frame navigation', () => {
+    const onFrameLoad = jest.fn();
+    const onImageLoad = jest.fn();
+    render(<Iframe onLoad={onFrameLoad}><img onLoad={onImageLoad} /></Iframe>, container);
+    const doc = frame().contentDocument;
+    doc.querySelector('img').dispatchEvent(new Event('load'));
+    expect(onImageLoad).toHaveBeenCalledTimes(1);
+    expect(onFrameLoad).not.toHaveBeenCalled();
+    frame().dispatchEvent(new Event('load'));
+    expect(onFrameLoad).toHaveBeenCalledTimes(1);
+  });
+
   it('remounts children when navigation replaces the document body', () => {
     const mounted = jest.fn();
     const unmounted = jest.fn();
